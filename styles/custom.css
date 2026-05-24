@@ -1,0 +1,435 @@
+/* ============================================================
+   styles/custom.css
+   Premium Dark SaaS UI — FoodPrompt AI
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ── Base Reset & Root Variables ──────────────────────────── */
+:root {
+  --bg-primary:      #080810;
+  --bg-secondary:    #0e0e1a;
+  --bg-card:         rgba(255,255,255,0.035);
+  --bg-card-hover:   rgba(255,255,255,0.06);
+  --border-subtle:   rgba(255,255,255,0.07);
+  --border-glow:     rgba(255,107,0,0.4);
+
+  --accent-orange:   #ff6b00;
+  --accent-red:      #ff3d00;
+  --accent-amber:    #ffb300;
+  --accent-yellow:   #ffd600;
+  --accent-green:    #22c55e;
+
+  --text-primary:    #f1f1f3;
+  --text-secondary:  #9ca3af;
+  --text-muted:      #6b7280;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --shadow-glow:  0 0 40px rgba(255,107,0,0.15);
+  --shadow-card:  0 8px 32px rgba(0,0,0,0.6);
+
+  --font-main:    'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+/* ── Streamlit App Shell ──────────────────────────────────── */
+html, body, [data-testid="stAppViewContainer"] {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-main) !important;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+  background: var(--bg-primary) !important;
+}
+
+[data-testid="stHeader"] {
+  background: transparent !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-subtle);
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+  font-family: var(--font-display) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Main Block Container ─────────────────────────────────── */
+.block-container {
+  padding: 2rem 2.5rem 4rem !important;
+  max-width: 1200px !important;
+}
+
+/* ── Hero Header ──────────────────────────────────────────── */
+.hero-header {
+  text-align: center;
+  padding: 3rem 1rem 2.5rem;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,61,0,0.10));
+  border: 1px solid rgba(255,107,0,0.35);
+  color: var(--accent-orange);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 0 20px rgba(255,107,0,0.2);
+}
+
+.hero-title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.8rem, 6vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin: 0.2rem 0 1rem !important;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber), var(--accent-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 1.6rem;
+  line-height: 1.7;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Section Titles ───────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+/* ── Glass Cards ──────────────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255,107,0,0.2);
+  box-shadow: var(--shadow-card), 0 0 30px rgba(255,107,0,0.06);
+}
+
+/* ── Output Cards ─────────────────────────────────────────── */
+.output-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.25s;
+}
+
+.output-card:hover {
+  border-color: rgba(255,107,0,0.25);
+}
+
+.output-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.output-card-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+/* ── Main Prompt Display Box ──────────────────────────────── */
+.prompt-box {
+  background: rgba(255,107,0,0.04);
+  border: 1px solid rgba(255,107,0,0.25);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.6rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 0 30px rgba(255,107,0,0.06) inset;
+  position: relative;
+}
+
+/* ── Negative Prompt Box ──────────────────────────────────── */
+.neg-prompt-box {
+  background: rgba(239,68,68,0.04);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.6rem;
+  font-size: 0.88rem;
+  color: #fca5a5;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Streamlit Widgets Override ───────────────────────────── */
+
+/* Text area */
+textarea, .stTextArea textarea {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-main) !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.25s !important;
+  resize: vertical !important;
+}
+
+textarea:focus, .stTextArea textarea:focus {
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 0 2px rgba(255,107,0,0.15) !important;
+  outline: none !important;
+}
+
+/* Select boxes */
+[data-testid="stSelectbox"] > div > div,
+[data-baseweb="select"] > div {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-baseweb="select"] svg {
+  color: var(--accent-orange) !important;
+}
+
+/* Slider */
+[data-testid="stSlider"] .st-bp {
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-amber)) !important;
+}
+
+[data-testid="stSlider"] [role="slider"] {
+  background: var(--accent-orange) !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 0 12px rgba(255,107,0,0.5) !important;
+}
+
+/* Labels */
+.stSelectbox label,
+.stTextArea label,
+.stSlider label,
+[data-testid="stWidgetLabel"] {
+  color: var(--text-secondary) !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* ── Generate Button ──────────────────────────────────────── */
+.stButton > button {
+  background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-red) 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-display) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  padding: 0.75rem 2rem !important;
+  width: 100% !important;
+  box-shadow: 0 4px 24px rgba(255,107,0,0.4) !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.stButton > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 32px rgba(255,107,0,0.55) !important;
+  filter: brightness(1.08) !important;
+}
+
+.stButton > button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 12px rgba(255,107,0,0.35) !important;
+}
+
+/* Secondary / sidebar buttons */
+[data-testid="stSidebar"] .stButton > button {
+  background: rgba(255,107,0,0.12) !important;
+  border: 1px solid rgba(255,107,0,0.3) !important;
+  color: var(--accent-orange) !important;
+  font-size: 0.85rem !important;
+  padding: 0.5rem 1rem !important;
+  box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+  background: rgba(255,107,0,0.22) !important;
+  box-shadow: 0 0 16px rgba(255,107,0,0.2) !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+hr, [data-testid="stDivider"] {
+  border-color: var(--border-subtle) !important;
+  margin: 1.5rem 0 !important;
+}
+
+/* ── Alerts / Info boxes ──────────────────────────────────── */
+[data-testid="stAlert"] {
+  background: rgba(255,107,0,0.08) !important;
+  border: 1px solid rgba(255,107,0,0.25) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stAlert"] svg {
+  color: var(--accent-orange) !important;
+}
+
+/* Error alerts */
+[data-testid="stAlert"][data-baseweb="notification"][kind="negative"],
+.element-container .stAlert.st-emotion-cache-p4micv {
+  background: rgba(239,68,68,0.1) !important;
+  border-color: rgba(239,68,68,0.3) !important;
+}
+
+/* ── Spinner ──────────────────────────────────────────────── */
+[data-testid="stSpinner"] > div {
+  border-top-color: var(--accent-orange) !important;
+}
+
+/* ── Sidebar Section Headings ─────────────────────────────── */
+.sidebar-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  margin: 1.4rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Result Section Header ────────────────────────────────── */
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.result-header-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,107,0,0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,107,0,0.5); }
+
+/* ── Expander ──────────────────────────────────────────────── */
+[data-testid="stExpander"] {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+[data-testid="stExpander"] summary {
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+}
+
+/* ── Responsive Mobile ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .block-container {
+    padding: 1rem 1rem 3rem !important;
+  }
+  .hero-title {
+    font-size: 2.2rem !important;
+  }
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+  .hero-tags {
+    gap: 6px;
+  }
+}
